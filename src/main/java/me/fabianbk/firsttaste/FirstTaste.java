@@ -28,10 +28,10 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          * 1. Creating a new Category
          * This Category will use the following ItemStack
          */
-        ItemStack itemGroupItem = new CustomItemStack(Material.DIAMOND, "&4Addon Category", "", "&a> Click to open");
+        ItemStack itemGroupItem = new CustomItemStack(Material.APPLE, "&4Tasty Category", "", "&a> Click to open");
 
         // Give your Category a unique id.
-        NamespacedKey itemGroupId = new NamespacedKey(this, "addon_category");
+        NamespacedKey itemGroupId = new NamespacedKey(this, "addon_taste");
         ItemGroup itemGroup = new ItemGroup(itemGroupId, itemGroupItem);
 
         /*
@@ -39,6 +39,7 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          * This class has many constructors, it is very important
          * that you give each item a unique id.
          */
+        SlimefunItemStack sweet = new SlimefunItemStack("TASTE_SWEET", Material.HONEY_BOTTLE, "Sweet Taste","A sweet flavor who don't like it huh?");
         SlimefunItemStack slimefunItem = new SlimefunItemStack("COOL_DIAMOND", Material.DIAMOND, "&4Cool Diamond", "&c+20% Coolness");
 
         /*
@@ -49,7 +50,7 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          * further down as the RecipeType.
          */
         ItemStack[] recipe = { new ItemStack(Material.EMERALD), null, new ItemStack(Material.EMERALD), null, new ItemStack(Material.DIAMOND), null, new ItemStack(Material.EMERALD), null, new ItemStack(Material.EMERALD) };
-
+        ItemStack[] sweetR = {new ItemStack(Material.SUGAR),null,null,null,null,null,null,null,null};
         /*
          * 4. Registering the Item
          * Now you just have to register the item.
@@ -58,7 +59,9 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          * Recipe Types from Slimefun itself will automatically add the recipe to that machine.
          */
         SlimefunItem item = new SlimefunItem(itemGroup, slimefunItem, RecipeType.ENHANCED_CRAFTING_TABLE, recipe);
+        SlimefunItem sweetItem = new SlimefunItem(itemGroup, sweet, RecipeType.ENHANCED_CRAFTING_TABLE, sweetR);
         item.register(this);
+        sweetItem.register(this);
     }
 
     @Override
