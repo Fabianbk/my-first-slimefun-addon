@@ -1,5 +1,8 @@
 package me.fabianbk.firsttaste;
 
+import io.github.thebusybiscuit.slimefun4.api.researches.Research;
+import io.github.thebusybiscuit.slimefun4.core.attributes.Radioactivity;
+import io.github.thebusybiscuit.slimefun4.utils.LoreBuilder;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -41,7 +44,8 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          */
         SlimefunItemStack sweet = new SlimefunItemStack("TASTE_SWEET", Material.HONEY_BOTTLE, "Sweet Taste","A sweet flavor who don't like it huh?");
         SlimefunItemStack slimefunItem = new SlimefunItemStack("COOL_DIAMOND", Material.DIAMOND, "&4Cool Diamond", "&c+20% Coolness");
-        SlimefunItemStack itemStack = new SlimefunItemStack("FIRE_CAKE", Material.CAKE, "&aA Fire Cake", "", "&7This is awesome");
+        // The custom item for our SlimefunItem
+        SlimefunItemStack itemStack = new SlimefunItemStack("FIRE_CAKE", Material.CAKE, "&4Fire Cake", "", LoreBuilder.radioactive(Radioactivity.HIGH), LoreBuilder.HAZMAT_SUIT_REQUIRED);
         /*
          * 3. Creating a Recipe
          * The Recipe is an ItemStack Array with a length of 9.
@@ -51,7 +55,9 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          */
         ItemStack[] recipe = { new ItemStack(Material.EMERALD), null, new ItemStack(Material.EMERALD), null, new ItemStack(Material.DIAMOND), null, new ItemStack(Material.EMERALD), null, new ItemStack(Material.EMERALD) };
         ItemStack[] sweetR = {new ItemStack(Material.SUGAR),null,null,null,null,null,null,null,null};
-        ItemStack[] cakeR = {new ItemStack(Material.SUGAR),new ItemStack(Material.SUGAR),null,null,null,null,null,null,null};
+        ItemStack[] cakeR = {new ItemStack(Material.BLAZE_POWDER),    null,                               new ItemStack(Material.BLAZE_POWDER),
+                             null,                                    new ItemStack(Material.CAKE),       null,
+                             new ItemStack(Material.BLAZE_POWDER),    null,                               new ItemStack(Material.BLAZE_POWDER)};
         /*
          * 4. Registering the Item
          * Now you just have to register the item.
@@ -65,6 +71,13 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
         cake.register(this);
         item.register(this);
         sweetItem.register(this);
+
+
+        NamespacedKey researchKey = new NamespacedKey(this, "fire_cake");
+        Research research = new Research(researchKey, 2210, "You don't wanna eat this", 10);
+        research.addItems(cake);
+
+        research.register();
     }
 
     @Override
