@@ -41,7 +41,7 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          */
         SlimefunItemStack sweet = new SlimefunItemStack("TASTE_SWEET", Material.HONEY_BOTTLE, "Sweet Taste","A sweet flavor who don't like it huh?");
         SlimefunItemStack slimefunItem = new SlimefunItemStack("COOL_DIAMOND", Material.DIAMOND, "&4Cool Diamond", "&c+20% Coolness");
-
+        SlimefunItemStack itemStack = new SlimefunItemStack("FIRE_CAKE", Material.CAKE, "&aA Fire Cake", "", "&7This is awesome");
         /*
          * 3. Creating a Recipe
          * The Recipe is an ItemStack Array with a length of 9.
@@ -51,6 +51,7 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          */
         ItemStack[] recipe = { new ItemStack(Material.EMERALD), null, new ItemStack(Material.EMERALD), null, new ItemStack(Material.DIAMOND), null, new ItemStack(Material.EMERALD), null, new ItemStack(Material.EMERALD) };
         ItemStack[] sweetR = {new ItemStack(Material.SUGAR),null,null,null,null,null,null,null,null};
+        ItemStack[] cakeR = {new ItemStack(Material.SUGAR),new ItemStack(Material.SUGAR),null,null,null,null,null,null,null};
         /*
          * 4. Registering the Item
          * Now you just have to register the item.
@@ -60,6 +61,8 @@ public class FirstTaste extends JavaPlugin implements SlimefunAddon {
          */
         SlimefunItem item = new SlimefunItem(itemGroup, slimefunItem, RecipeType.ENHANCED_CRAFTING_TABLE, recipe);
         SlimefunItem sweetItem = new SlimefunItem(itemGroup, sweet, RecipeType.ENHANCED_CRAFTING_TABLE, sweetR);
+        FireCake cake = new FireCake(itemGroup, itemStack, RecipeType.ENHANCED_CRAFTING_TABLE, cakeR);
+        cake.register(this);
         item.register(this);
         sweetItem.register(this);
     }
